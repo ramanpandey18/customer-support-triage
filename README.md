@@ -80,3 +80,36 @@ Supervisor returns `sentiment=negative` (keyword `angry|furious|escalate` or LLM
 - billing: `lookup_invoice`, `check_refund_status`
 - technical: `check_system_status`, `lookup_ticket`
 - sales: `lookup_pricing`, `check_inventory`, `create_lead`
+
+## Systems used
+
+- Python 3.11
+- FastAPI
+- Uvicorn
+- Pydantic / pydantic-settings
+- LangGraph
+- LangChain / langchain-core
+- Gemini chat model (structured output)
+- LangGraph AsyncSqliteSaver (checkpoints)
+- SQLite (aiosqlite)
+- SSE (sse-starlette)
+- HTML / CSS / JavaScript (minimal UI)
+
+Not used here: embeddings/vector DB, MCP, Docker. No automated test suite in this repo — test with the curl smoke checks below.
+
+## Run & test (short)
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # add GOOGLE_API_KEY (keyword fallback works without)
+uvicorn app.main:app --reload --port 8001
+```
+
+```bash
+curl http://localhost:8001/api/health
+# stateless
+curl -X POST http://localhost:8001/api/support/chat -H "Content-Type: application/json" \
+  -d '{"message":"I was charged twice for INV-002","history":[]}'
+# flow: supervisor -> billing/technical/sales -> responder -> (human_handoff if escalated)
+```
