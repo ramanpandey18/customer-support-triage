@@ -1,6 +1,11 @@
+# AI model inventory
+
+- Chat, intent classification, structured output, and tool calling: Google Gemini `gemini-3.5-flash-lite` (configurable with `GEMINI_MODEL`).
+- Embeddings and reranking: none configured.
+
 # Customer Support Triage — Router + Human Handoff
 
-**Stack:** LangGraph + FastAPI + Gemini 2.0 Flash (structured output) + AsyncSqliteSaver + SQLite history + minimal UI
+**Stack:** LangGraph + FastAPI + Gemini `gemini-3.5-flash-lite` (structured output) + AsyncSqliteSaver + SQLite history + minimal UI
 This project demonstrates branching.
 
 ## Graph
