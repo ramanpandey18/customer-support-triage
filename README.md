@@ -78,6 +78,16 @@ Supervisor returns `sentiment=negative` (keyword `angry|furious|escalate` or LLM
 ## Storage
 
 - Conversations: `data/support_history.db`
+
+## Job application summary
+
+**What did you solve and build?**
+
+Built an AI customer-support triage system that classifies incoming messages
+by intent and sentiment, routes them to billing, technical, or sales specialists,
+and gathers tool-backed context before composing a response. Added stateful
+conversation history, deterministic offline fallbacks, confidence-aware
+escalation, and a human handoff flow backed by durable checkpoints.
 - Checkpoints: `data/checkpoints.db` (AsyncSqliteSaver)
 
 ## Mock Tools (app/core/mock_db.py)
